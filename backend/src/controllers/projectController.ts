@@ -4,12 +4,19 @@ import { AuthRequest } from '../middleware/authMiddleware';
 
 export const createProject = async (req: AuthRequest, res: Response) => {
   try {
-    const { title } = req.body;
+    const { title, topic, style, voice, script } = req.body;
     const userId = req.user?.id;
     if (!userId) return res.status(401).json({ error: 'Unauthorized' });
 
     const project = await prisma.project.create({
-      data: { title, userId },
+      data: { 
+        title: title || topic || 'Untitled Project',
+        topic,
+        style,
+        voice,
+        script,
+        userId 
+      },
     });
     res.status(201).json(project);
   } catch (error: any) {
