@@ -23,6 +23,10 @@ model User {
 model Project {
   id        String   @id @default(uuid())
   title     String
+  topic     String?
+  style     String?
+  voice     String?
+  script    String?
   userId    String
   user      User     @relation(fields: [userId], references: [id])
   status    String   @default("DRAFT") // DRAFT, PROCESSING, COMPLETED, FAILED
