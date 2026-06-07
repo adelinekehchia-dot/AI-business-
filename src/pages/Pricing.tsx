@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react';
+import { toast } from 'sonner';
 
 const Pricing = () => {
   const plans = [
@@ -22,6 +23,14 @@ const Pricing = () => {
       features: ['Unlimited videos', '4K Ultra HD', 'API Access', 'Custom AI Models', 'Dedicated Manager'],
     },
   ];
+
+  const handleSelectPlan = (planName: string) => {
+    if (planName === 'Business') {
+      toast.info('Contacting sales... This feature is coming soon!');
+    } else {
+      toast.success(`Redirecting to ${planName} checkout...`);
+    }
+  };
 
   return (
     <div className="max-w-6xl mx-auto">
@@ -60,6 +69,7 @@ const Pricing = () => {
               ))}
             </ul>
             <button 
+              onClick={() => handleSelectPlan(plan.name)}
               className={`w-full py-4 rounded-xl font-bold transition-all ${plan.popular ? 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-lg shadow-indigo-200 dark:shadow-none' : 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
             >
               {plan.name === 'Business' ? 'Contact Sales' : 'Get Started'}
